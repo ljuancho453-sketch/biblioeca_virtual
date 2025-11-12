@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Virtual - Doroteo Hernández</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Botón modo oscuro -->
+    <button id="toggleModo" class="toggle-moderno">🌙 Modo Oscuro</button>
+
+    <header>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Buscar en la biblioteca...">
+            <button id="searchButton">🔍</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="title-container">
+            <h1>BIBLIOTECA VIRTUAL</h1>
+            <p>Unidad Educativa "Doroteo Hernández"</p>
+        </div>
+
+        <section class="subjects-section">
+            <h2>Selecciona una materia</h2>
+            <div class="subjects-grid">
+                <div class="subject-card" data-subject="sociales">
+                    <h3>Ciencias Sociales</h3>
+                    <p>Historia, Geografía, Civismo</p>
+                </div>
+                <div class="subject-card" data-subject="biologia">
+                    <h3>Biología</h3>
+                    <p>Anatomía, Ecología, Zoología</p>
+                </div>
+                <div class="subject-card" data-subject="matematicas">
+                    <h3>Matemáticas</h3>
+                    <p>Álgebra, Geometría, Cálculo</p>
+                </div>
+                <div class="subject-card" data-subject="lenguaje">
+                    <h3>Lenguaje</h3>
+                    <p>Literatura, Gramática, Comunicación</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Ciencias Sociales (inicialmente oculta) -->
+        <section id="sociales-section" class="subject-content hidden">
+            <div class="back-button">
+                <button id="backToMain">← Volver a materias</button>
+            </div>
+            
+            <h2>Ciencias Sociales - Historia de Bolivia</h2>
+            
+            <!-- Navegación por períodos históricos -->
+            <div class="periods-nav">
+                <button class="period-btn" data-period="prehispanico">Época Prehispánica</button>
+                <button class="period-btn" data-period="colonial">Colonia</button>
+                <button class="period-btn" data-period="independencia">Independencia</button>
+                <button class="period-btn" data-period="republica">República</button>
+                <button class="period-btn" data-period="contemporaneo">Época Contemporánea</button>
+            </div>
+
+            <!-- Línea de tiempo interactiva - BICENTENARIO -->
+            <div class="timeline-container">
+                <h3>⏳ Línea del Tiempo del Bicentenario (1825-2025)</h3>
+                <p style="color: #666; margin-bottom: 1rem;">200 años de historia de Bolivia - Haz clic en cualquier evento para filtrar recursos</p>
+                
+                <div id="timeline" class="timeline-bicentenario">
+                    <!-- Se generará con JavaScript -->
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE MAPAS -->
+            <div class="mapas-section">
+                <h3>🗺️ Mapas Históricos Interactivos</h3>
+                
+                <div class="mapas-nav">
+                    <button class="mapa-btn active" data-mapa="prehispanico">Culturas Prehispánicas</button>
+                    <button class="mapa-btn" data-mapa="colonial">Virreinato del Perú</button>
+                    <button class="mapa-btn" data-mapa="independencia">Independencia 1825</button>
+                    <button class="mapa-btn" data-mapa="guerra-pacifico">Guerra del Pacífico</button>
+                    <button class="mapa-btn" data-mapa="actual">Bolivia Actual</button>
+                </div>
+                
+                <div id="mapa-container">
+                    <div id="mapa-histórico"></div>
+                    <div class="mapa-leyenda">
+                        <h4>Leyenda del Mapa</h4>
+                        <div id="leyenda-contenido"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recursos organizados -->
+            <div class="resources-container">
+                <h3>Recursos Disponibles</h3>
+                <div class="filters">
+                    <button class="filter-btn active" data-type="all">Todos</button>
+                    <button class="filter-btn" data-type="pdf">PDFs</button>
+                    <button class="filter-btn" data-type="video">Videos</button>
+                    <button class="filter-btn" data-type="texto">Textos</button>
+                    <button class="filter-btn" data-type="mapa">Mapas</button>
+                </div>
+                
+                <div id="resources-grid" class="resources-grid">
+                    <!-- Los recursos se cargarán aquí -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/maps.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
